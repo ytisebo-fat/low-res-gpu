@@ -90,7 +90,19 @@ project, and starts a RuneLite development client with the plugin loaded. The fi
 downloads RuneLite, which takes a minute or two. If Java 21 is installed somewhere unusual, set the
 environment variable `JAVA21_HOME` to its folder first.
 
-### macOS / Linux
+### macOS
+1. Install **Java 21** for Mac, for example the `.pkg` from
+   https://adoptium.net/temurin/releases/?version=21&os=mac (choose *aarch64* for Apple Silicon
+   Macs like the MacBook Air M1 and newer, *x64* for Intel Macs).
+2. Double-click **`run.command`** in this folder. It finds Java 21 by itself and starts the
+   RuneLite development client with the plugin loaded.
+
+The first time, macOS may say it can't open the file because it's from an unidentified developer.
+Right-click **`run.command`** > **Open** > **Open** once; after that a double-click works.
+If it says you don't have permission, open Terminal, type `chmod +x ` (with a space), drag
+`run.command` into the window, press Enter, and try again.
+
+### Linux
 In a terminal, inside this folder:
 
 ```
@@ -101,11 +113,23 @@ JAVA_HOME=/path/to/your/jdk-21 ./gradlew run
 A development client can't be started from the Jagex launcher, so it has to reuse your login.
 Follow RuneLite's official guide: https://github.com/runelite/runelite/wiki/Using-Jagex-Accounts
 
-In short: in **RuneLite (configure)** add `--insecure-write-credentials` to *Client arguments*,
+In short: in **RuneLite (configure)** add `--insecure-write-credentials` to *Client arguments*
+(on macOS, run `/Applications/RuneLite.app/Contents/MacOS/RuneLite --configure` in Terminal to open it),
 start RuneLite once from the Jagex launcher, then start this plugin's client.
 
 **Be careful:** this saves your login session to `.runelite/credentials.properties` in your user
 folder. Never share that file. When you're done, delete it and remove the argument again.
+
+**On macOS this usually doesn't work:** the Jagex Launcher on Mac passes extra arguments to RuneLite
+that replace `--insecure-write-credentials`, so the file never gets written. Use this instead:
+
+1. Start Old School RuneScape with **RuneLite** from the Jagex Launcher and wait for the login screen.
+2. Double-click **`capture-jagex-login.command`** in this folder. It reads the login the Jagex Launcher
+   gave RuneLite and saves it to `~/.runelite/jagex-login.env` (readable only by you).
+3. Close RuneLite and start **`run.command`**; it picks up the saved login automatically.
+
+The same rules apply: never share `jagex-login.env`, and delete it when you're done testing
+(`rm ~/.runelite/jagex-login.env`). If the login stops working later, repeat the steps to save a fresh one.
 
 ### Turning it on
 Enable **Low Res GPU** in the plugin list. RuneLite turns the normal **GPU** plugin (and 117 HD)
