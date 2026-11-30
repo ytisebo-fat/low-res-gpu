@@ -10,8 +10,12 @@
 #   2. Double-click this file. RuneLite can be closed afterwards.
 OUT="$HOME/.runelite/jagex-login.env"
 
-# The Jagex Launcher gives RuneLite the login as JX_* environment variables; read them from the running process
-LINE="$(ps -wwEx -o command= | grep 'JX_SESSION_ID=' | grep -v grep | head -1)"
+# The Jagex Launcher gives RuneLite the login as JX_* environment variables; read them from the running process.
+# Only look at the RuneLite that the Jagex Launcher started (its command runs from RuneLite.app). Other processes
+# can hold an older login too, such as the Gradle daemon and development client started by run.command.
+# If several are open, use the newest one.
+LINE="$(ps -wwEx -o command= | grep 'RuneLite\.app' | grep 'JX_SESSION_ID=' \
+	| grep -v -i -e gradle -e LowResGpuPluginTest | grep -v grep | tail -1)"
 if [ -z "$LINE" ]; then
 	echo "Could not find a RuneLite that was started by the Jagex Launcher."
 	echo "Start Old School RuneScape with RuneLite from the Jagex Launcher, wait for the login screen,"
@@ -36,6 +40,7 @@ chmod 600 "$OUT"
 
 echo "Saved your Jagex login for the development client to:"
 echo "  $OUT"
+echo "Character: $(grep '^export JX_DISPLAY_NAME=' "$OUT" | sed -E "s/^export JX_DISPLAY_NAME='(.*)'$/\1/")"
 echo "Contains: $(sed -E 's/^export ([A-Z_]+)=.*/\1/' "$OUT" | tr '\n' ' ')"
 echo
 echo "Now start run.command. Never share this file, and delete it when you're done testing:"
