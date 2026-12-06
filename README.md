@@ -131,6 +131,26 @@ that replace `--insecure-write-credentials`, so the file never gets written. Use
 The same rules apply: never share `jagex-login.env`, and delete it when you're done testing
 (`rm ~/.runelite/jagex-login.env`). If the login stops working later, repeat the steps to save a fresh one.
 
+### Switching characters
+The development client logs in with the character that was selected in the Jagex Launcher when the
+login was saved. To switch quickly, save each character once and pick one from a menu:
+
+**Windows:** `characters.bat`
+1. In the Jagex Launcher, select a character and click **Play** with RuneLite (with
+   `--insecure-write-credentials` set, see above). Close RuneLite.
+2. Double-click **`characters.bat`** and choose **S** to save that character. Repeat for each character.
+3. From then on: double-click **`characters.bat`**, choose a number, and the game starts with that character.
+
+**macOS:** `characters.command`
+1. In the Jagex Launcher, select a character and click **Play** with RuneLite. Leave it open.
+2. Double-click **`characters.command`** and choose **S**. It reads the login from that RuneLite and saves it.
+   Close RuneLite. Repeat for each character.
+3. From then on: double-click **`characters.command`** and choose a number.
+
+Saved logins are stored in `.runelite/logins` in your user folder. They are keys to your account:
+never share them, and use **D** in the menu to delete characters you no longer need. If a character
+stops logging in, its session has expired: save it again with **S**.
+
 ### Turning it on
 Enable **Low Res GPU** in the plugin list. RuneLite turns the normal **GPU** plugin (and 117 HD)
 off automatically, since only one renderer can run. The low-res settings are at the top of the
