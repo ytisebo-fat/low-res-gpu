@@ -166,6 +166,10 @@ items at the top of `LowResGpuConfig.java` and the two enums in `config/`.
 
 ## Changelog
 
+**1.2**
+- New: *Character switcher* (`characters.bat`). Save the login of each character once, then pick one from a menu to start the game with it.
+- New: macOS support (`run.command`), including a workaround for logging in with a Jagex account.
+
 **1.1**
 - New default resolution mode: *Match interface (original)*. The 3D world uses exactly the interface's pixels; with the Fixed layout and Stretched Mode that is the original 765×503 game.
 - New: *Snap to pixels*, which snaps polygon corners to the low resolution pixel grid for the original fixed-point look (suggested on Reddit).
